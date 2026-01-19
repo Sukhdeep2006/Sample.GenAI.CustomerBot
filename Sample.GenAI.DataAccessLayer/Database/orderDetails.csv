@@ -1,0 +1,24 @@
+DetailID,OrderID,ProductSKU,ProductName,Quantity,UnitPrice
+D2001,O1001,P101,Wireless Ergonomic Mouse,2,25.50
+D2002,O1001,P102,Mechanical Keyboard RGB,3,100.00
+D2003,O1002,P105,USB-C Multiport Hub,2,22.99
+D2004,O1003,P105,USB-C Multiport Hub,1,22.99
+D2005,O1004,P104,Noise-Cancelling Headphones,1,89.99
+D2006,O1005,P103,27" 4K Monitor,1,399.99
+D2007,O1006,P108,Laptop Stand Aluminum,1,35.00
+D2008,O1006,P110,5-Pack Microfiber Cloths,1,0.98
+D2009,O1007,P120,Fitness Tracker Watch,1,75.00
+D2010,O1008,P102,Mechanical Keyboard RGB,2,100.00
+D2011,O1009,P106,High-Speed HDMI Cable 6ft,1,14.99
+D2012,O1010,P150,Premium Leather Wallet,1,55.00
+D2013,O1011,P105,USB-C Multiport Hub,1,22.99
+D2014,O1012,P103,27" 4K Monitor,0.5,399.98
+D2015,O1013,P107,1TB External SSD,0.33,32.50
+D2016,O1014,P110,5-Pack Microfiber Cloths,1,7.99
+D2017,O1015,P114,Minimalist Backpack,1,65.00
+D2018,O1015,P110,5-Pack Microfiber Cloths,1,2.50
+D2019,O1016,P106,High-Speed HDMI Cable 6ft,1,9.99
+D2020,O1017,P102,Mechanical Keyboard RGB,1,100.00
+D2021,O1018,P109,Ring Light 10-inch,1,45.00
+D2022,O1019,P101,Wireless Ergonomic Mouse,1,25.50
+D2023,O1020,P106,High-Speed HDMI Cable 6ft,1,8.99

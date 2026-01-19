@@ -1,0 +1,21 @@
+OrderID,CustomerName,OrderDate,Status,ShippingDate,DeliveryDate,TotalAmount
+O1001,Alice Smith,2025-11-28,Shipped,2025-11-30,2025-12-05,125.50
+O1002,Bob Johnson,2025-11-29,Delivered,2025-12-01,2025-12-03,45.98
+O1003,Charlie Brown,2025-12-01,Pending,,,"22.99"
+O1004,Diana Prince,2025-12-02,Returned,2025-12-04,2025-12-08,89.99
+O1005,Ethan Hunt,2025-12-03,Delivered,2025-12-05,2025-12-07,150.00
+O1006,Fiona Glenanne,2025-12-04,Shipped,2025-12-06,,35.98
+O1007,George Clooney,2025-12-05,Delivered,2025-12-07,2025-12-09,75.00
+O1008,Hannah Montana,2025-12-06,Shipped,2025-12-08,,210.00
+O1009,Ian Malcolm,2025-12-07,Delivered,2025-12-09,2025-12-11,14.99
+O1010,Jenna Marbles,2025-12-08,Shipped,2025-12-10,,55.00
+O1011,Kyle Reese,2025-12-09,Returned,2025-12-11,2025-12-14,22.99
+O1012,Lara Croft,2025-12-10,Pending,,,"199.99"
+O1013,Mike Ross,2025-12-11,Pending,,,"32.50"
+O1014,Nancy Drew,2025-12-12,Returned,2025-12-14,2025-12-16,7.99
+O1015,Oliver Queen,2025-12-13,Shipped,2025-12-15,,67.50
+O1016,Peter Parker,2025-12-14,Delivered,2025-12-16,2025-12-18,9.99
+O1017,Queen Latifah,2025-12-15,Returned,2025-12-17,2025-12-19,100.00
+O1018,Ryan Reynolds,2025-12-16,Returned,2025-12-18,2025-12-20,45.00
+O1019,Steve Rogers,2025-12-17,Returned,2025-12-19,2025-12-21,25.50
+O1020,Tony Stark,2025-12-18,Returned,2025-12-20,2025-12-22,8.99

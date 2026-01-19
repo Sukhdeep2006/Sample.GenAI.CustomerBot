@@ -1,0 +1,318 @@
+@Sample.GenAI.APIs_HostAddress = http://localhost:5001
+
+### Inventory Endpoints ###
+
+# Get all inventory items
+GET {{Sample.GenAI.APIs_HostAddress}}/api/inventory
+Accept: application/json
+
+###
+
+# Get inventory by product SKU
+GET {{Sample.GenAI.APIs_HostAddress}}/api/inventory/PROD001
+Accept: application/json
+
+###
+
+# Get inventory by category
+GET {{Sample.GenAI.APIs_HostAddress}}/api/inventory/category/Electronics
+Accept: application/json
+
+###
+
+# Search inventory by product name
+GET {{Sample.GenAI.APIs_HostAddress}}/api/inventory/search/Laptop
+Accept: application/json
+
+###
+
+# Get low stock items (threshold: 10)
+GET {{Sample.GenAI.APIs_HostAddress}}/api/inventory/low-stock/10
+Accept: application/json
+
+###
+
+# Add new inventory item
+POST {{Sample.GenAI_APIs_HostAddress}}/api/inventory
+Content-Type: application/json
+
+{
+  "productSKU": "PROD999",
+  "productName": "New Product",
+  "category": "Electronics",
+  "stockQuantity": "100",
+  "price": "99.99",
+  "lastRestocked": "2024-01-15"
+}
+
+###
+
+# Update inventory item
+PUT {{Sample.GenAI_APIs_HostAddress}}/api/inventory/PROD001
+Content-Type: application/json
+
+{
+  "productSKU": "PROD001",
+  "productName": "Updated Product",
+  "category": "Electronics",
+  "stockQuantity": "50",
+  "price": "149.99",
+  "lastRestocked": "2024-01-20"
+}
+
+###
+
+# Update stock quantity
+PATCH {{Sample.GenAI_APIs_HostAddress}}/api/inventory/PROD001/stock
+Content-Type: application/json
+
+"75"
+
+###
+
+# Update price
+PATCH {{Sample.GenAI_APIs_HostAddress}}/api/inventory/PROD001/price
+Content-Type: application/json
+
+"159.99"
+
+###
+
+# Delete inventory item
+DELETE {{Sample.GenAI_APIs_HostAddress}}/api/inventory/PROD999
+
+###
+
+### Order Endpoints ###
+
+# Get all orders
+GET {{Sample.GenAI_APIs_HostAddress}}/api/orders
+Accept: application/json
+
+###
+
+# Get order by ID
+GET {{Sample.GenAI_APIs_HostAddress}}/api/orders/ORD001
+Accept: application/json
+
+###
+
+# Get orders by customer name
+GET {{Sample.GenAI_APIs_HostAddress}}/api/orders/customer/John
+Accept: application/json
+
+###
+
+# Get orders by status
+GET {{Sample.GenAI_APIs_HostAddress}}/api/orders/status/Shipped
+Accept: application/json
+
+###
+
+# Get orders by date range
+GET {{Sample.GenAI_APIs_HostAddress}}/api/orders/date-range?startDate=2024-01-01&endDate=2024-12-31
+Accept: application/json
+
+###
+
+# Add new order
+POST {{Sample.GenAI_APIs_HostAddress}}/api/orders
+Content-Type: application/json
+
+{
+  "orderID": "ORD999",
+  "customerName": "Jane Doe",
+  "orderDate": "2024-01-15",
+  "status": "Pending",
+  "shippingDate": "",
+  "deliveryDate": "",
+  "totalAmount": "299.99"
+}
+
+###
+
+# Update order
+PUT {{Sample.GenAI_APIs_HostAddress}}/api/orders/ORD001
+Content-Type: application/json
+
+{
+  "orderID": "ORD001",
+  "customerName": "John Smith",
+  "orderDate": "2024-01-10",
+  "status": "Delivered",
+  "shippingDate": "2024-01-12",
+  "deliveryDate": "2024-01-15",
+  "totalAmount": "499.99"
+}
+
+###
+
+# Update order status
+PATCH {{Sample.GenAI_APIs_HostAddress}}/api/orders/ORD001/status
+Content-Type: application/json
+
+"Shipped"
+
+###
+
+# Delete order
+DELETE {{Sample.GenAI_APIs_HostAddress}}/api/orders/ORD999
+
+###
+
+### Order Details Endpoints ###
+
+# Get all order details
+GET {{Sample.GenAI_APIs_HostAddress}}/api/orderdetails
+Accept: application/json
+
+###
+
+# Get order detail by detail ID
+GET {{Sample.GenAI_APIs_HostAddress}}/api/orderdetails/DET001
+Accept: application/json
+
+###
+
+# Get order details by order ID
+GET {{Sample.GenAI_APIs_HostAddress}}/api/orderdetails/order/ORD001
+Accept: application/json
+
+###
+
+# Get order details by product SKU
+GET {{Sample.GenAI_APIs_HostAddress}}/api/orderdetails/product/PROD001
+Accept: application/json
+
+###
+
+# Add new order detail
+POST {{Sample.GenAI_APIs_HostAddress}}/api/orderdetails
+Content-Type: application/json
+
+{
+  "detailID": "DET999",
+  "orderID": "ORD001",
+  "productSKU": "PROD001",
+  "productName": "Laptop",
+  "quantity": "2",
+  "unitPrice": "999.99"
+}
+
+###
+
+# Update order detail
+PUT {{Sample.GenAI_APIs_HostAddress}}/api/orderdetails/DET001
+Content-Type: application/json
+
+{
+  "detailID": "DET001",
+  "orderID": "ORD001",
+  "productSKU": "PROD001",
+  "productName": "Laptop Pro",
+  "quantity": "3",
+  "unitPrice": "1099.99"
+}
+
+###
+
+# Update order detail quantity
+PATCH {{Sample.GenAI_APIs_HostAddress}}/api/orderdetails/DET001/quantity
+Content-Type: application/json
+
+"5"
+
+###
+
+# Delete order detail
+DELETE {{Sample.GenAI_APIs_HostAddress}}/api/orderdetails/DET999
+
+###
+
+# Delete all order details for an order
+DELETE {{Sample.GenAI_APIs_HostAddress}}/api/orderdetails/order/ORD999
+
+###
+
+### Returns Endpoints ###
+
+# Get all returns
+GET {{Sample.GenAI_APIs_HostAddress}}/api/returns
+Accept: application/json
+
+###
+
+# Get return by return ID
+GET {{Sample.GenAI_APIs_HostAddress}}/api/returns/RET001
+Accept: application/json
+
+###
+
+# Get returns by order ID
+GET {{Sample.GenAI_APIs_HostAddress}}/api/returns/order/ORD001
+Accept: application/json
+
+###
+
+# Get returns by return status
+GET {{Sample.GenAI_APIs_HostAddress}}/api/returns/return-status/Approved
+Accept: application/json
+
+###
+
+# Get returns by refund status
+GET {{Sample.GenAI_APIs_HostAddress}}/api/returns/refund-status/Completed
+Accept: application/json
+
+###
+
+# Add new return
+POST {{Sample.GenAI_APIs_HostAddress}}/api/returns
+Content-Type: application/json
+
+{
+  "returnID": "RET999",
+  "orderID": "ORD001",
+  "returnDate": "2024-01-20",
+  "returnStatus": "Pending",
+  "refundAmount": "199.99",
+  "refundStatus": "Pending"
+}
+
+###
+
+# Update return
+PUT {{Sample.GenAI_APIs_HostAddress}}/api/returns/RET001
+Content-Type: application/json
+
+{
+  "returnID": "RET001",
+  "orderID": "ORD001",
+  "returnDate": "2024-01-18",
+  "returnStatus": "Approved",
+  "refundAmount": "299.99",
+  "refundStatus": "Completed"
+}
+
+###
+
+# Update return status
+PATCH {{Sample.GenAI_APIs_HostAddress}}/api/returns/RET001/return-status
+Content-Type: application/json
+
+"Approved"
+
+###
+
+# Update refund status
+PATCH {{Sample.GenAI_APIs_HostAddress}}/api/returns/RET001/refund-status
+Content-Type: application/json
+
+"Completed"
+
+###
+
+# Delete return
+DELETE {{Sample.GenAI_APIs_HostAddress}}/api/returns/RET999
+
+###

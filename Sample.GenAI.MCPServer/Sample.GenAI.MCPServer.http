@@ -1,0 +1,365 @@
+@MCPServer = http://localhost:6001
+@APIServer = http://localhost:5001
+
+### Health Check
+GET {{MCPServer}}/mcp/health
+
+###
+
+### Server Metadata
+GET {{MCPServer}}/mcp/metadata
+
+###
+
+### Server Statistics
+GET {{MCPServer}}/mcp/stats
+
+###
+
+### List All Tools
+GET {{MCPServer}}/mcp/tools
+
+###
+
+### List Inventory Tools
+GET {{MCPServer}}/mcp/tools/category/inventory
+
+###
+
+### List Order Tools
+GET {{MCPServer}}/mcp/tools/category/orders
+
+###
+
+### List Order Details Tools
+GET {{MCPServer}}/mcp/tools/category/orderdetails
+
+###
+
+### List Returns Tools
+GET {{MCPServer}}/mcp/tools/category/returns
+
+###
+
+### Get Specific Tool
+GET {{MCPServer}}/mcp/tools/get_order_by_id
+
+###
+
+### ========== INVENTORY TOOLS ==========
+
+### Execute: Get All Inventory
+POST {{MCPServer}}/mcp/execute
+Content-Type: application/json
+
+{
+  "toolName": "get_all_inventory",
+  "arguments": {}
+}
+
+###
+
+### Execute: Get Inventory by SKU
+POST {{MCPServer}}/mcp/execute
+Content-Type: application/json
+
+{
+  "toolName": "get_inventory_by_sku",
+  "arguments": {
+    "productSKU": "P101"
+  }
+}
+
+###
+
+### Execute: Get Inventory by Category
+POST {{MCPServer}}/mcp/execute
+Content-Type: application/json
+
+{
+  "toolName": "get_inventory_by_category",
+  "arguments": {
+    "category": "Electronics"
+  }
+}
+
+###
+
+### Execute: Search Inventory by Name
+POST {{MCPServer}}/mcp/execute
+Content-Type: application/json
+
+{
+  "toolName": "search_inventory_by_name",
+  "arguments": {
+    "productName": "Mouse"
+  }
+}
+
+###
+
+### Execute: Get Low Stock Items
+POST {{MCPServer}}/mcp/execute
+Content-Type: application/json
+
+{
+  "toolName": "get_low_stock_items",
+  "arguments": {
+    "threshold": 50
+  }
+}
+
+###
+
+### Execute: Update Inventory Stock
+POST {{MCPServer}}/mcp/execute
+Content-Type: application/json
+
+{
+  "toolName": "update_inventory_stock",
+  "arguments": {
+    "productSKU": "P101",
+    "newStockQuantity": "200"
+  }
+}
+
+###
+
+### Execute: Update Inventory Price
+POST {{MCPServer}}/mcp/execute
+Content-Type: application/json
+
+{
+  "toolName": "update_inventory_price",
+  "arguments": {
+    "productSKU": "P101",
+    "newPrice": "29.99"
+  }
+}
+
+###
+
+### ========== ORDER TOOLS ==========
+
+### Execute: Get All Orders
+POST {{MCPServer}}/mcp/execute
+Content-Type: application/json
+
+{
+  "toolName": "get_all_orders",
+  "arguments": {}
+}
+
+###
+
+### Execute: Get Order by ID
+POST {{MCPServer}}/mcp/execute
+Content-Type: application/json
+
+{
+  "toolName": "get_order_by_id",
+  "arguments": {
+    "orderId": "O1001"
+  }
+}
+
+###
+
+### Execute: Get Orders by Customer
+POST {{MCPServer}}/mcp/execute
+Content-Type: application/json
+
+{
+  "toolName": "get_orders_by_customer",
+  "arguments": {
+    "customerName": "Alice"
+  }
+}
+
+###
+
+### Execute: Get Orders by Status
+POST {{MCPServer}}/mcp/execute
+Content-Type: application/json
+
+{
+  "toolName": "get_orders_by_status",
+  "arguments": {
+    "status": "Pending"
+  }
+}
+
+###
+
+### Execute: Get Orders by Date Range
+POST {{MCPServer}}/mcp/execute
+Content-Type: application/json
+
+{
+  "toolName": "get_orders_by_date_range",
+  "arguments": {
+    "startDate": "2025-12-01",
+    "endDate": "2025-12-31"
+  }
+}
+
+###
+
+### Execute: Update Order Status
+POST {{MCPServer}}/mcp/execute
+Content-Type: application/json
+
+{
+  "toolName": "update_order_status",
+  "arguments": {
+    "orderId": "O1001",
+    "newStatus": "Shipped"
+  }
+}
+
+###
+
+### ========== ORDER DETAILS TOOLS ==========
+
+### Execute: Get Order Details
+POST {{MCPServer}}/mcp/execute
+Content-Type: application/json
+
+{
+  "toolName": "get_order_details",
+  "arguments": {
+    "orderId": "O1001"
+  }
+}
+
+###
+
+### Execute: Get Orders by Product
+POST {{MCPServer}}/mcp/execute
+Content-Type: application/json
+
+{
+  "toolName": "get_orders_by_product",
+  "arguments": {
+    "productSKU": "P101"
+  }
+}
+
+###
+
+### ========== RETURNS TOOLS ==========
+
+### Execute: Get All Returns
+POST {{MCPServer}}/mcp/execute
+Content-Type: application/json
+
+{
+  "toolName": "get_all_returns",
+  "arguments": {}
+}
+
+###
+
+### Execute: Get Return by ID
+POST {{MCPServer}}/mcp/execute
+Content-Type: application/json
+
+{
+  "toolName": "get_return_by_id",
+  "arguments": {
+    "returnId": "R3001"
+  }
+}
+
+###
+
+### Execute: Get Returns by Order
+POST {{MCPServer}}/mcp/execute
+Content-Type: application/json
+
+{
+  "toolName": "get_returns_by_order",
+  "arguments": {
+    "orderId": "O1004"
+  }
+}
+
+###
+
+### Execute: Get Returns by Return Status
+POST {{MCPServer}}/mcp/execute
+Content-Type: application/json
+
+{
+  "toolName": "get_returns_by_status",
+  "arguments": {
+    "returnStatus": "Received"
+  }
+}
+
+###
+
+### Execute: Get Returns by Refund Status
+POST {{MCPServer}}/mcp/execute
+Content-Type: application/json
+
+{
+  "toolName": "get_returns_by_refund_status",
+  "arguments": {
+    "refundStatus": "Pending"
+  }
+}
+
+###
+
+### Execute: Update Return Status
+POST {{MCPServer}}/mcp/execute
+Content-Type: application/json
+
+{
+  "toolName": "update_return_status",
+  "arguments": {
+    "returnId": "R3001",
+    "newStatus": "Completed"
+  }
+}
+
+###
+
+### Execute: Update Refund Status
+POST {{MCPServer}}/mcp/execute
+Content-Type: application/json
+
+{
+  "toolName": "update_refund_status",
+  "arguments": {
+    "returnId": "R3002",
+    "newStatus": "Issued"
+  }
+}
+
+###
+
+### ========== ERROR SCENARIOS ==========
+
+### Execute: Invalid Tool Name
+POST {{MCPServer}}/mcp/execute
+Content-Type: application/json
+
+{
+  "toolName": "non_existent_tool",
+  "arguments": {}
+}
+
+###
+
+### Execute: Missing Required Argument
+POST {{MCPServer}}/mcp/execute
+Content-Type: application/json
+
+{
+  "toolName": "get_order_by_id",
+  "arguments": {}
+}
+
+###

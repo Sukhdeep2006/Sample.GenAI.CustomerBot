@@ -1,0 +1,229 @@
+@page "/"
+@rendermode InteractiveServer
+@inject ChatService ChatService
+@inject ILogger<Home> Logger
+
+<PageTitle>Customer Support Chatbot</PageTitle>
+
+<div class="chat-container">
+    <div class="chat-header">
+        <h1>Customer Support Assistant</h1>
+        <p class="subtitle">Ask me about orders, inventory, returns, or product information</p>
+        <button class="btn-clear" @onclick="ClearChat">Clear Chat</button>
+    </div>
+
+    <div class="chat-messages" @ref="messagesContainer">
+        @if (!messages.Any())
+        {
+            <div class="welcome-message">
+                <h2>Hello! How can I help you today?</h2>
+                <div class="suggestions">
+                    <button class="suggestion-btn" @onclick="SendSuggestion1">
+                         Check order status
+                    </button>
+                    <button class="suggestion-btn" @onclick="SendSuggestion2">
+                        Low stock items
+                    </button>
+                    <button class="suggestion-btn" @onclick="SendSuggestion3">
+                        Search products
+                    </button>
+                    <button class="suggestion-btn" @onclick="SendSuggestion4">
+                        Customer orders
+                    </button>
+                </div>
+            </div>
+        }
+
+        @foreach (var message in messages)
+        {
+            <div class="message @(message.IsUser ? "user-message" : "ai-message")">
+                <div class="message-avatar">
+                    @if (message.IsUser)
+                    {
+                        <span class="avatar-icon">*</span>
+                    }
+                    else
+                    {
+                        <span class="avatar-icon">*</span>
+                    }
+                </div>
+                <div class="message-content">
+                    <div class="message-header">
+                        <span class="message-sender">@(message.IsUser ? "You" : "Assistant")</span>
+                        <span class="message-time">@message.Timestamp.ToString("h:mm tt")</span>
+                    </div>
+                    <div class="message-text">
+                        @((MarkupString)FormatMessage(message.Content))
+                    </div>
+                </div>
+            </div>
+        }
+
+        @if (isLoading)
+        {
+            <div class="message ai-message">
+                <div class="message-avatar">
+                    <span class="avatar-icon">??</span>
+                </div>
+                <div class="message-content">
+                    <div class="typing-indicator">
+                        <span></span>
+                        <span></span>
+                        <span></span>
+                    </div>
+                </div>
+            </div>
+        }
+    </div>
+
+    <div class="chat-input-container">
+        <input @ref="inputElement"
+               type="text"
+               class="chat-input"
+               placeholder="Type your message here..."
+               @bind="currentMessage"
+               @onkeypress="HandleKeyPress"
+               disabled="@isLoading" />
+        <button class="btn-send"
+                @onclick="SendMessage"
+                disabled="@(isLoading || string.IsNullOrWhiteSpace(currentMessage))">
+            <span class="send-icon">^</span>
+        </button>
+    </div>
+
+    @if (!string.IsNullOrEmpty(errorMessage))
+    {
+        <div class="error-banner">
+            ... @errorMessage
+            <button @onclick="ClearError">CLEAR</button>
+        </div>
+    }
+</div>
+
+@code {
+    private List<Models.ChatMessage> messages = new();
+    private string currentMessage = string.Empty;
+    private bool isLoading = false;
+    private string errorMessage = string.Empty;
+    private ElementReference messagesContainer;
+    private ElementReference inputElement;
+
+    protected override void OnInitialized()
+    {
+        messages = ChatService.GetMessages();
+    }
+
+    private async Task SendMessage()
+    {
+        if (string.IsNullOrWhiteSpace(currentMessage) || isLoading)
+            return;
+
+        var userMessage = currentMessage;
+        currentMessage = string.Empty;
+        isLoading = true;
+        errorMessage = string.Empty;
+
+        try
+        {
+            Logger.LogInformation("Sending message: {Message}", userMessage);
+            
+            StateHasChanged();
+            await Task.Delay(100); // Give UI time to update
+
+            var response = await ChatService.SendMessageAsync(userMessage);
+            
+            Logger.LogInformation("Received response");
+        }
+        catch (Exception ex)
+        {
+            Logger.LogError(ex, "Error sending message");
+            errorMessage = $"Error: {ex.Message}. Please make sure the MCP Server is running and API Key is set.";
+        }
+        finally
+        {
+            isLoading = false;
+            StateHasChanged();
+        }
+    }
+
+    private async Task SendSuggestion(string suggestion)
+    {
+        currentMessage = suggestion;
+        await SendMessage();
+    }
+
+    private async Task SendSuggestion1()
+    {
+        await SendSuggestion("What's the status of order O1001?");
+    }
+
+    private async Task SendSuggestion2()
+    {
+        await SendSuggestion("Show me products that are low in stock");
+    }
+
+    private async Task SendSuggestion3()
+    {
+        await SendSuggestion("Search for wireless mouse in inventory");
+    }
+
+    private async Task SendSuggestion4()
+    {
+        await SendSuggestion("Show orders for customer Alice");
+    }
+
+    private void ClearError()
+    {
+        errorMessage = string.Empty;
+    }
+
+    private async Task HandleKeyPress(KeyboardEventArgs e)
+    {
+        if (e.Key == "Enter" && !e.ShiftKey)
+        {
+            await SendMessage();
+        }
+    }
+
+    private async Task ClearChat()
+    {
+        ChatService.ClearHistory();
+        messages.Clear();
+        errorMessage = string.Empty;
+        StateHasChanged();
+    }
+
+    private string FormatMessage(string content)
+    {
+        if (string.IsNullOrEmpty(content))
+            return string.Empty;
+
+        // Convert markdown-style code blocks
+        content = System.Text.RegularExpressions.Regex.Replace(
+            content,
+            @"```(\w+)?\n(.*?)```",
+            "<pre><code>$2</code></pre>",
+            System.Text.RegularExpressions.RegexOptions.Singleline
+        );
+
+        // Convert line breaks
+        content = content.Replace("\n", "<br/>");
+
+        // Convert bold text
+        content = System.Text.RegularExpressions.Regex.Replace(
+            content,
+            @"\*\*(.*?)\*\*",
+            "<strong>$1</strong>"
+        );
+
+        // Convert bullet points
+        content = System.Text.RegularExpressions.Regex.Replace(
+            content,
+            @"^• ",
+            "• ",
+            System.Text.RegularExpressions.RegexOptions.Multiline
+        );
+
+        return content;
+    }
+}

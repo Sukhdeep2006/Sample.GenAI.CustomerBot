@@ -1,0 +1,8 @@
+ReturnID,OrderID,ReturnDate,ReturnStatus,RefundAmount,RefundStatus
+R3001,O1004,2025-12-10,Received,89.99,Issued
+R3002,O1011,2025-12-16,In Review,22.99,Pending
+R3003,O1014,2025-12-18,Received,7.99,Issued
+R3004,O1017,2025-12-21,Received,100.00,Issued
+R3005,O1018,2025-12-23,Initiated,45.00,Pending
+R3006,O1019,2025-12-24,In Review,25.50,Pending
+R3007,O1020,2025-12-25,Initiated,8.99,Pending

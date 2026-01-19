@@ -1,0 +1,51 @@
+ProductSKU,ProductName,Category,UnitPrice,StockLevel,ReorderLevel
+P101,Wireless Ergonomic Mouse,Electronics,25.50,1,20
+P102,Mechanical Keyboard RGB,Electronics,100.00,85,20
+P103,27" 4K Monitor,Electronics,399.99,45,15
+P104,Noise-Cancelling Headphones,Electronics,150.00,3,25
+P105,USB-C Multiport Hub,Electronics,22.99,300,50
+P106,High-Speed HDMI Cable 6ft,Electronics,8.99,500,100
+P107,1TB External SSD,Electronics,99.50,75,10
+P108,Laptop Stand Aluminum,Electronics,35.00,90,20
+P109,Ring Light 10-inch,Electronics,45.00,60,15
+P110,5-Pack Microfiber Cloths,Accessories,7.99,400,50
+P111,Reusable Coffee Cup,Accessories,12.00,250,40
+P112,Leather Desk Mat,Accessories,29.99,70,15
+P113,Blue Light Glasses,Accessories,19.99,180,30
+P114,Minimalist Backpack,Accessories,65.00,50,10
+P115,Travel Adapter Universal,Accessories,15.50,200,30
+P116,Portable Charger 10000mAh,Electronics,28.00,160,25
+P117,Smart Plug Wi-Fi,Electronics,10.00,300,50
+P118,LED Desk Lamp Dimmable,Electronics,40.00,90,20
+P119,Gaming Mouse Pad XXL,Accessories,14.99,120,25
+P120,Fitness Tracker Watch,Electronics,75.00,80,15
+P121,Aromatherapy Diffuser,Home Goods,20.00,140,25
+P122,Yoga Mat Eco-Friendly,Sports Goods,30.00,100,20
+P123,Resistance Band Set,Sports Goods,15.00,150,30
+P124,Stainless Steel Water Bottle,Accessories,22.00,200,40
+P125,Insulated Lunch Box,Accessories,18.00,130,25
+P126,Bluetooth Speaker Portable,Electronics,50.00,110,20
+P127,E-reader 6-inch,Electronics,110.00,60,10
+P128,Action Camera 4K,Electronics,199.00,30,5
+P129,Drone Entry Level,Electronics,250.00,20,5
+P130,Graphic Tablet Drawing,Electronics,80.00,40,10
+P131,Standing Desk Converter,Furniture,200.00,25,5
+P132,Ergonomic Office Chair,Furniture,350.00,15,5
+P133,Memory Foam Pillow,Home Goods,45.00,100,20
+P134,Luxury Scented Candle,Home Goods,25.00,180,30
+P135,Bath Bomb Gift Set,Home Goods,30.00,150,30
+P136,Gourmet Coffee Beans 1lb,Groceries,18.00,200,40
+P137,Organic Green Tea Box,Groceries,9.00,250,50
+P138,Artisan Chocolate Bar,Groceries,5.00,300,60
+P139,Noise Putty Toy,Toys,3.00,500,100
+P140,Rubik's Cube Classic,Toys,10.00,200,30
+P141,Board Game Catan,Toys,49.00,80,15
+P142,Gardening Tool Set,Home Goods,35.00,90,20
+P143,Indoor Herb Garden Kit,Home Goods,40.00,70,15
+P144,Smart Garden Self Watering,Home Goods,99.00,40,10
+P145,Wireless Doorbell Camera,Electronics,120.00,60,15
+P146,Robot Vacuum Cleaner,Electronics,299.00,30,10
+P147,Air Purifier Medium Room,Home Goods,150.00,50,15
+P148,Smart Scale Bluetooth,Electronics,35.00,90,20
+P149,Electric Kettle Stainless,Home Goods,45.00,110,20
+P150,Premium Leather Wallet,Accessories,55.00,110,20
